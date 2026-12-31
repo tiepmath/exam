@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Công cụ ra đề kiểm tra</title>
+<meta name="claude:search" content="Công cụ web giúp giáo viên soạn đề kiểm tra từ ma trận và bản đặc tả. Chọn môn, lớp 6 hoặc lớp 10, lấy câu từ ngân hàng câu hỏi theo từng ô ma trận, sửa câu, trộn mã đề, làm đáp án và hướng dẫn chấm, đối chiếu rồi tải Word. Giao diện xanh dương giống công cụ lập ma trận, bên trái là năm bước làm, bên phải là đề in ra. Còn gọi là trình soạn đề, trộn đề trắc nghiệm.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231460c8'/%3E%3Cpath d='M4 3h8v10H4z' fill='%23fff'/%3E%3Cpath d='M5.500 6h5M5.500 8h5M5.500 10h3' stroke='%231460c8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/de.css">
+</head>
+<body data-xem="lam">
+<header class="dau">
+  <h1 id="ten"></h1>
+  <div class="lenh">
+    <button id="lui" title="Ctrl + Z">Hoàn tác</button>
+    <button id="moMT">Mở ma trận</button>
+    <details class="menu" id="menu"><summary>Thêm</summary><div>
+      <button data-viec="moi">Xóa hết câu hỏi, giữ ma trận</button>
+      <button data-viec="luu">Lưu bài đang làm thành tệp</button>
+      <button data-viec="luuMau">Lưu mẫu đề của trường thành tệp</button>
+      <button data-viec="luuNH">Lưu ngân hàng của tôi thành tệp</button>
+      <button data-viec="dongNH">Xuất câu của tôi để đưa lên GitHub</button>
+      <button data-viec="key">Key Gemini</button>
+      <button data-viec="mo">Mở tệp đã lưu</button>
+      <button data-viec="mau">Mở đề mẫu Toán 10</button>
+    </div></details>
+    <input type="file" id="tep" accept=".docx,.pdf,.json,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+    <input type="file" id="tepAnh" accept="image/*" hidden>
+  </div>
+</header>
+<nav class="buoc" id="buoc" aria-label="Các bước ra đề"></nav>
+<main>
+  <div class="lam"><div id="can" class="can" aria-live="polite"></div><div class="khu" id="lam"></div></div>
+  <aside class="xem" aria-label="Bản chính thức">
+    <div class="xuat">
+      <button id="in" class="xuat-nut pdf"><svg viewBox="0 0 28 34" aria-hidden="true"><path d="M1 1h18l8 8v24H1z" fill="#fff"/><path d="M19 1v8h8" fill="#ffc9c5"/><text x="14" y="26" text-anchor="middle">PDF</text></svg>In, lưu PDF</button>
+      <button class="xuat-nut docx" data-tai="de"><svg viewBox="0 0 28 34" aria-hidden="true"><path d="M1 1h18l8 8v24H1z" fill="#fff"/><path d="M19 1v8h8" fill="#bfd6f5"/><text x="14" y="27" text-anchor="middle" class="w">W</text></svg>Tải đề Word</button>
+      <button class="nut" data-tai="da">Tải đáp án, hướng dẫn chấm (Word)</button>
+    </div>
+    <div class="the" id="the" role="group" aria-label="Xem phần"><button data-the="de">Đề</button><button data-the="da">Đáp án</button><select id="maDe" aria-label="Chọn mã đề"></select><button id="lon">Xem lớn</button></div>
+    <div class="giay" id="giay" tabindex="0" aria-label="Đề sẽ in ra. Bấm vào câu nào để sửa câu đó."></div>
+    <button id="thuNho" class="dong-lon" hidden>Đóng</button>
+  </aside>
+</main>
+<nav class="doi-xem" aria-label="Chuyển phần"><button data-xem="lam" aria-pressed="true">Soạn đề</button><button data-xem="giay" aria-pressed="false">Bản chính thức</button></nav>
+<dialog id="hop"></dialog>
+<div id="bao" class="bao" role="status"></div>
+<script src="js/ma-tran.js"></script>
+<script src="js/toan.js"></script>
+<script src="js/loi-de.js"></script>
+<script src="js/ma-tran-san.js"></script>
+<script src="js/ngan-hang/cong-nghe-10.js"></script>
+<script src="js/ngan-hang/cong-nghe-6.js"></script>
+<script src="js/ngan-hang/dia-li-10.js"></script>
+<script src="js/ngan-hang/gdcd-6.js"></script>
+<script src="js/ngan-hang/hoa-10.js"></script>
+<script src="js/ngan-hang/khtn-6.js"></script>
+<script src="js/ngan-hang/ktpl-10.js"></script>
+<script src="js/ngan-hang/lich-su-10.js"></script>
+<script src="js/ngan-hang/ngu-van-10.js"></script>
+<script src="js/ngan-hang/ngu-van-6.js"></script>
+<script src="js/ngan-hang/sinh-10.js"></script>
+<script src="js/ngan-hang/su-dia-6.js"></script>
+<script src="js/ngan-hang/tieng-anh-10.js"></script>
+<script src="js/ngan-hang/tieng-anh-6.js"></script>
+<script src="js/ngan-hang/tin-10.js"></script>
+<script src="js/ngan-hang/tin-6.js"></script>
+<script src="js/ngan-hang/toan-10.js"></script>
+<script src="js/ngan-hang/toan-6.js"></script>
+<script src="js/ngan-hang/trong-trot-10.js"></script>
+<script src="js/ngan-hang/vat-li-10.js"></script>
+<script src="js/ngan-hang.js"></script>
+<script src="js/doc-bang.js"></script>
+<script src="js/doc-ma-tran.js"></script>
+<script src="js/ai-gemini.js"></script>
+<script src="js/xuat-de.js"></script>
+<script src="js/mau-de.js"></script>
+<script src="js/giao-dien-de.js"></script>
+</body>
+</html>
